@@ -5,7 +5,7 @@
 // Author: msp
 // Date: 2026-12-21
 // =============================================
-use <../../logo/src/logoND.scad>      // отсюда берем функцию < build_logo (logoForm, thickness_line); >
+use <../../logo/src/logoND.scad>      // отсюда берем функцию < build_logo (logoFullForm, thickness_line); >
 
 // === ПАРАМЕТРЫ ===
 
