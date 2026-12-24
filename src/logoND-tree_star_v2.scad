@@ -1,14 +1,23 @@
 // OpenSCAD model
 // Клубная ажурная звезда Neva-Divers на новогоднюю елку
 // Lattice Christmas tree star with the logo inside
-// version 2.2.4
+// version 2.2.6
 // Author: msp
 // Date: 2026-12-21
 // =============================================
-use <../../logo/src/logoND.scad>      // отсюда берем функцию < build_logo (logoForm, thickness_line); >
+use <../../logo/src/logoND.scad>      // отсюда берем функцию < build_logo (logoFullForm, thickness_line); >
+
 
 // === ПАРАМЕТРЫ ===
 
+assembled            = true;   // true = сборка, false = обе детали для печати
+
+logoFullForm         = true;       // форма логотипа: true - полная, false - малая
+logoSimpleFont       = false;        // использовать простой шрифт для печати на 3D-принтере: true - простой, false - правильный
+
+preview_mode         = false;   // true = быстрый рендер
+
+//========
 logo_scale       = 1.0;
 
 star_outer_r     = 158;     // внешний радиус лучей, мм
@@ -29,8 +38,8 @@ tip_d            = 7.6;     // скругление концов лучей
 logo_thickness   = 0.41;    // высота рельефа логотипа
 logo_line        = 2.0;     // толщина линий логотипа
 
-cone_h           = 54;      // высота конуса, мм
-cone_r_bottom    = 7;      // внутренний радиус снизу: посадка на макушку
+cone_h           = 74;      // высота конуса, мм
+cone_r_bottom    = 12;      // внутренний радиус снизу: посадка на макушку
 cone_r_top       = 7;       // внутренний радиус сверху
 cone_wall        = 2.6;     // толщина стенки конуса
 
@@ -42,9 +51,7 @@ mortise_floor    = 3;       // стенка под пазом, мм
 joint_clearance  = 0.30;    // зазор шип-паз под печать и клей
 joint_glue_gap   = 0.40;    // запас глубины паза под клей
 
-assembled        = false;   // true = сборка, false = обе детали для печати
-preview_mode     = false;   // true = быстрый рендер
-
+//==================
 
 function qfn() = preview_mode ? 8 : 50;
 
@@ -158,13 +165,13 @@ module star() {
     color("white")
         translate([0, 0, hub_t - 0.4])
             linear_extrude(logo_thickness, convexity = 3)
-                build_logo(true, logo_line);
+                build_logo(logoFullForm, logo_line, logoSimpleFont);
 
     color("white")
         rotate([180, 0, 180])
             translate([0, 0, -0.4])
                 linear_extrude(logo_thickness, convexity = 3)
-                    build_logo(true, logo_line);
+                    build_logo(logoFullForm, logo_line, logoSimpleFont);
 }
 
 
@@ -233,6 +240,7 @@ if (assembled) {
     inner_r = star_outer_r * star_inner_ratio;
 
     star();
-    translate([star_outer_r + 50, hub_t / 2, inner_r + cone_drop + cone_h])
-        build_fasteners();
+    translate([star_outer_r + 50, hub_t / 2, - (cone_h + cone_drop) ])
+        rotate([0,180,0])
+            build_fasteners();
 }
